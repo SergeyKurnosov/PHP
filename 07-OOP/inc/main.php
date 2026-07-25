@@ -29,6 +29,7 @@ while (($data = fgetcsv($file, 0, ",", '"', "")) !== FALSE) {
     $loadedStudents[] = new Student(new Human($first_name, $last_name, (int) $age), $speciality, $group, (int) $rating, (int) $attendance);
 }
 
+
 fclose($file);
 foreach($loadedStudents as $loadStud){
     echo $loadStud;
