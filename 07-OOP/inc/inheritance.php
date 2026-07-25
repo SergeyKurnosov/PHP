@@ -52,7 +52,7 @@ class Human
         print_r(__CLASS__ . '<br>');
         //var_dump($this);
         echo '</pre>';
-        return "{$this->last_name}   {$this->first_name}   {$this->age}";
+        return "{$this->last_name} {$this->first_name} {$this->age} ";
     }
 
 }
