@@ -26,10 +26,10 @@ var_dump($results);
 //echo 'Напрваление оюучения';
 //echo '</th>';
 
-$table_header = '<table><tr><th>ID</th><th>Направление</th></tr>';
+$table_header = '<table><thead><tr><th>ID</th><th>Направление</th></tr></thead>';
 $table_footer = '</tr></table>';
-
-echo $table_header;
+$table_body = '<tbody>';
+//echo $table_header;
 
 
 while ($row = sqlsrv_fetch_array($results, SQLSRV_FETCH_ASSOC)) {
@@ -45,10 +45,13 @@ while ($row = sqlsrv_fetch_array($results, SQLSRV_FETCH_ASSOC)) {
     //echo $row['direction_name'];
     //echo '</td>';
     //echo '</tr>';
-
-    echo create_table_row($row);
+    $table_body .= create_table_row($row);
+ //   echo create_table_row($row);
    // echo create_table_row($row['direction_name']);
 }
+$table_body .= '</tbody>';
+$table = "{$table_header}{$table_body}{$table_footer}";
 
-echo $table_footer;
+echo $table;
+//echo $table_footer;
 ?>
