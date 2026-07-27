@@ -54,4 +54,7 @@ $table = "{$table_header}{$table_body}{$table_footer}";
 
 echo $table;
 //echo $table_footer;
+sqlsrv_free_stmt($results);
+sqlsrv_close($connection);
+
 ?>
