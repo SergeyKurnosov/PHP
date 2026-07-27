@@ -12,42 +12,21 @@ var_dump($connection);
 $query = "SELECT * FROM Directions";
 $results = sqlsrv_query($connection, $query);
 
-var_dump($results);
+$query_h = "SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = N'Directions'";
+$results_h = sqlsrv_query($connection, $query_h);
+$rowH;
 
+while ($rowH []= sqlsrv_fetch_array($results_h, SQLSRV_FETCH_ASSOC)) {
+}
+$table_header = create_table_head($rowH);
 
-//echo '<table>';
-
-//echo '<tr>';
-//echo '<th>';
-//echo 'ID';
-//echo '</th>';
-
-//echo '<th>';
-//echo 'Напрваление оюучения';
-//echo '</th>';
-
-$table_header = '<table><thead><tr><th>ID</th><th>Направление</th></tr></thead>';
 $table_footer = '</tr></table>';
 $table_body = '<tbody>';
-//echo $table_header;
+
 
 
 while ($row = sqlsrv_fetch_array($results, SQLSRV_FETCH_ASSOC)) {
-    //echo '<pre>';
-    //echo print_r($row);
-    //echo '</pre>';
-    
-    //echo '<tr>';
-    //echo '<td>';
-    //echo $row['direction_id'];
-    //echo '</td>';
-    //echo '<td>';
-    //echo $row['direction_name'];
-    //echo '</td>';
-    //echo '</tr>';
     $table_body .= create_table_row($row);
- //   echo create_table_row($row);
-   // echo create_table_row($row['direction_name']);
 }
 $table_body .= '</tbody>';
 $table = "{$table_header}{$table_body}{$table_footer}";
