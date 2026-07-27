@@ -1,32 +1,22 @@
 <?php
 
+require_once __DIR__ . '/connect.php';
 require_once __DIR__ .'/create_table_row.php';
-//phpinfo();
+require_once __DIR__ .'/create_table_header.php';
 
-$server_name = "Sergey";
-$connection_info = array("Database" => "PD_321", "UID" => "PHP", "PWD" => "111", "CharacterSet" => "UTF-8");
-$connection = sqlsrv_connect($server_name, $connection_info);
 
-var_dump($connection);
 
 $query = "SELECT * FROM Directions";
 $results = sqlsrv_query($connection, $query);
+//echo '<pre>';
+//create_table_header($results);
+//echo '</pre>';
+//var_dump($results);
 
-var_dump($results);
 
 
-//echo '<table>';
-
-//echo '<tr>';
-//echo '<th>';
-//echo 'ID';
-//echo '</th>';
-
-//echo '<th>';
-//echo 'Напрваление оюучения';
-//echo '</th>';
-
-$table_header = '<table><thead><tr><th>ID</th><th>Направление</th></tr></thead>';
+$table_header = create_table_header($results);
+//$table_header = '<table><thead><tr><th>ID</th><th>Направление</th></tr></thead>';
 $table_footer = '</tr></table>';
 $table_body = '<tbody>';
 //echo $table_header;
@@ -54,7 +44,9 @@ $table = "{$table_header}{$table_body}{$table_footer}";
 
 echo $table;
 //echo $table_footer;
-sqlsrv_free_stmt($results);
-sqlsrv_close($connection);
+//sqlsrv_free_stmt($results);
+//sqlsrv_close($connection);
+
+require_once __DIR__ . '/disconnect.php';
 
 ?>

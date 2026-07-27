@@ -2,11 +2,8 @@
 
 require_once __DIR__ . '/create_table_row.php';
 
-$server_name = "Sergey";
-$connection_info = array("Database" => "PD_321", "UID" => "PHP", "PWD" => "111", "CharacterSet" => "UTF-8");
-$connection = sqlsrv_connect($server_name, $connection_info);
+require_once __DIR__ . '/connect.php';
 
-print_r($connection);
 
 $query =
     "
@@ -21,18 +18,16 @@ JOIN Directions     ON ([direction]=[direction_id])
 GROUP BY group_id,group_name,direction_name;
 ";
 
-$result = sqlsrv_query($connection, $query);
-print_r($result);
+$results = sqlsrv_query($connection, $query);
 echo '<tbody>';
 
-while($row = sqlsrv_fetch_array($result, SQLSRV_FETCH_ASSOC))
+while($row = sqlsrv_fetch_array($results, SQLSRV_FETCH_ASSOC))
 {
     echo create_table_row($row);
 }
 echo '</tbody>';
 
-sqlsrv_free_stmt($result);
-sqlsrv_close($connection);
+require_once __DIR__ . '/disconnect.php';
 
 ?>
 
