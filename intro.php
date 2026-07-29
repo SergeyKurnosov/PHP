@@ -1,7 +1,8 @@
-    <meta charset="utf-8" />
+
 <?php
 $title = "Introduction to PHP";
 $definition = "PHP - Hypertext Preprocessor";
+
 define("PI", 3.14);
 const EPSILON = 2.7;
 

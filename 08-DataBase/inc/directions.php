@@ -1,16 +1,15 @@
 <?php
 
-require_once __DIR__ . '/connect.php';
+//require_once __DIR__ . '/connect.php';
 //require_once __DIR__ .'/create_table_row.php';
 //require_once __DIR__ .'/create_table_header.php';
-require_once __DIR__ .'/assembly_table.php';
+//require_once __DIR__ .'/assembly_table.php';
 
+//require_once __DIR__ .'/Tdirections.php';
+//require_once __DIR__ .'/Tdisciplines.php';
+//require_once __DIR__ .'/Tstudents.php';
+//require_once __DIR__ .'/Tteachers.php';
 
-
-$query = "SELECT * FROM Directions";
-$results = sqlsrv_query($connection, $query);
-
-echo assembly_table($results);
 
 //echo '<pre>';
 //create_table_header($results);
@@ -50,6 +49,34 @@ echo assembly_table($results);
 //sqlsrv_free_stmt($results);
 //sqlsrv_close($connection);
 
-require_once __DIR__ . '/disconnect.php';
+//require_once __DIR__ . '/disconnect.php';
 
 ?>
+
+
+<form method="post" action="">
+    <button type="submit" name="directions">Click directions</button>
+    <button type="submit" name="students">Click students</button>
+    <button type="submit" name="teachers">Click teachers</button>
+    <button type="submit" name="disciplines">Click disciplines</button>
+</form>
+
+<?php
+if (isset($_POST['directions'])) {
+        require_once __DIR__ . '/Tdirections.php';
+    unset($_POST['directions']);
+}
+if (isset($_POST['students'])) {
+        require_once __DIR__ . '/Tstudents.php';
+    unset($_POST['students']);
+}
+if (isset($_POST['teachers'])) {
+        require_once __DIR__ . '/Tteachers.php';
+    unset($_POST['teachers']);
+}
+if (isset($_POST['disciplines'])) {
+        require_once __DIR__ . '/Tdisciplines.php';
+    unset($_POST['disciplines']);
+}
+?>
+  

@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 
 <html lang="en" xmlns="http://www.w3.org/1999/xhtml">
 <head>
@@ -19,5 +19,8 @@
         <li><a href="07-OOP/index.php">OOP</a></li>
         <li><a href="08-DataBase/index.html">DataBase</a></li>
     </ol>
+
+
+</div>
 </body>
 </html>
