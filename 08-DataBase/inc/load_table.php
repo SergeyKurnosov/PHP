@@ -9,7 +9,7 @@ print_r($_GET);
 print_r($_REQUEST);
 echo '</pre>';
 
-$query = (string)file_get_contents(__DIR__ . '/../SQL/' . $_REQUEST['q']);
+$query = file_get_contents(__DIR__ . '/../SQL/' . $_REQUEST['q']);
 //    "
 //SELECT
 //    group_id       AS N'ID',
