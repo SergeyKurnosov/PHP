@@ -17,7 +17,10 @@
         <li><a href="inc/groups.php">Groups</a></li>
     </ol>-->
 
+
+
     <script>
+
 
         function getNavMenu() {
             let request = new XMLHttpRequest();
@@ -39,6 +42,20 @@
             request.open("GET", `inc/load_table.php?q=${e.target.id}`, true);
             request.send();
         }
+
+        
+        function groupsbydirection(e) {
+          //  console.log();
+            let request = new XMLHttpRequest();
+            request.onreadystatechange = function () {
+                if (this.readystate == 4 && this.status == 200) {
+                    document.getelementbyid("table").innerhtml = this.responsetext;
+                }
+            }
+            request.open("get", `inc/groups_by_directions.php?i=${e.target.id}`, true);
+            request.send();
+        }
+        
     </script>
 </body>
 </html>
